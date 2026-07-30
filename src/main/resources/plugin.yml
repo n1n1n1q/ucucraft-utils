@@ -1,0 +1,20 @@
+name: UcucraftUtils
+main: com.ucucraft.utils.UcucraftUtils
+version: '${version}'
+api-version: '1.21'
+author: Ucucraft
+description: Modular server utilities bundle.
+
+commands:
+  uutils:
+    description: Manage the plugin (reload).
+    usage: /uutils reload
+    permission: ucucraftutils.admin
+  pvpwl:
+    description: Manage your PvP whitelist.
+    usage: /pvpwl <add|remove|list> [player]
+
+permissions:
+  ucucraftutils.admin:
+    description: Allows reloading UcucraftUtils.
+    default: op

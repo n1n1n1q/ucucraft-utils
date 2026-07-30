@@ -1,0 +1,37 @@
+prefix: "<gray>[<gold>Ucucraft</gold>]</gray> "
+
+common:
+  no-permission: "<red>You don't have permission to do that."
+  reloaded: "<green>Configuration and language files reloaded."
+  usage-reload: "<yellow>Usage: /uutils reload"
+  players-only: "<red>Only players can use this command."
+
+totem-limit:
+  limit-reached: "<red>You can only carry <yellow><max></yellow> totem(s). Extra totems were dropped."
+
+respawn-protection:
+  enabled: "<green>Respawn protection active. It ends when you equip armor or leave spawn."
+  expired: "<yellow>Respawn protection has ended. PvP is now enabled."
+
+mace-limit:
+  crafted: "<gradient:#ff5555:#ffaa00><player> has forged the one and only Mace!</gradient>"
+
+pearl-cooldown:
+  wait: "<red>Ender pearl on cooldown for <yellow><seconds></yellow>s."
+
+combat-logout:
+  tagged: "<red>You are now in combat! Logging out for <yellow><seconds></yellow>s will kill you."
+  death: "<red><player> logged out during combat and died."
+
+invis-kill:
+  death: "<gray><victim> was slain by <killer> using <weapon></gray>"
+  fists: "Fists"
+
+pvp-whitelist:
+  usage: "<yellow>Usage: /pvpwl <add|remove|list> [player]"
+  added: "<green>Added <yellow><player></yellow> to your PvP whitelist."
+  removed: "<green>Removed <yellow><player></yellow> from your PvP whitelist."
+  already-added: "<yellow><player> is already on your whitelist."
+  not-added: "<yellow><player> is not on your whitelist."
+  unknown-player: "<red>Unknown player: <yellow><player></yellow>"
+  list: "<gray>PvP whitelist: <white><players></white>"

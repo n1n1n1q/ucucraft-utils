@@ -1,0 +1,77 @@
+# UcucraftUtils configuration.
+# Each section is an independent module. Set "enabled: false" to turn one off.
+# All user-facing text lives in lang/<locale>.yml.
+
+language: en
+
+# 1. Limit or ban enchantments everywhere (trades, loot, anvil, enchanting, crafting).
+enchantment-limit:
+  enabled: true
+  # Re-check items when picked up / clicked, cleaning ones already in the world.
+  scan-on-pickup: true
+  # max-level: cap the level (higher levels are reduced).
+  # banned: true removes the enchantment entirely so it never appears.
+  enchantments:
+    minecraft:protection:
+      max-level: 3
+    minecraft:sharpness:
+      max-level: 4
+    minecraft:mending:
+      banned: false
+
+# 2. Limit or disable explosion damage from crystals, beds, anchors and TNT minecarts.
+# mode: OFF (no damage / prevented) | LIMIT (cap to max-damage) | VANILLA
+explosive-limit:
+  enabled: true
+  crystals:
+    mode: OFF
+    max-damage: 6.0
+  beds:
+    mode: OFF
+    max-damage: 6.0
+  anchors:
+    mode: OFF
+    max-damage: 6.0
+  tnt-minecarts:
+    mode: VANILLA
+    max-damage: 6.0
+
+# 3. Cheaper golden apples (default: 4 gold ingots + 1 apple).
+easy-gapples:
+  enabled: true
+  ingots: 4
+
+# 4. Only allow a limited number of totems in a player's inventory.
+totem-limit:
+  enabled: true
+  max: 1
+
+# 5. Disable PvP for freshly respawned players until they equip armor or leave the radius.
+respawn-protection:
+  enabled: true
+  radius: 16.0
+  spawn:
+    use-world-spawn: true
+    world: world
+    x: 0
+    y: 64
+    z: 0
+
+# 6. Only one mace may be crafted on the whole server; announces the crafter.
+mace-limit:
+  enabled: true
+
+# 7. Cooldown between ender pearl throws.
+pearl-cooldown:
+  enabled: true
+  seconds: 10
+
+# 8. Kill players who log out while combat-tagged. Mutual whitelist = friendly punches.
+combat-logout:
+  enabled: true
+  combat-seconds: 15
+  friendly-fire-mutual: true
+
+# 9. Hide the killer's name and weapon (obfuscated) when killing while invisible.
+invis-kill:
+  enabled: true
