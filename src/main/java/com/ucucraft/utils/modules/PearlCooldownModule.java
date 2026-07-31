@@ -50,7 +50,9 @@ public final class PearlCooldownModule extends AbstractModule {
     public void onLaunch(ProjectileLaunchEvent event) {
         if (!(event.getEntity() instanceof EnderPearl pearl)) return;
         if (pearl.getShooter() instanceof Player player && cooldownTicks > 0) {
-            player.setCooldown(Material.ENDER_PEARL, cooldownTicks);
+            // Apply next tick so it overrides the vanilla ender pearl cooldown set after this event.
+            plugin.getServer().getScheduler().runTask(plugin,
+                    () -> player.setCooldown(Material.ENDER_PEARL, cooldownTicks));
         }
     }
 }

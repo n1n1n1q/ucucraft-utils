@@ -2,8 +2,8 @@ package com.ucucraft.utils.modules;
 
 import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.AbstractModule;
+import com.ucucraft.utils.core.LangManager;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -12,20 +12,18 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitTask;
 
-import java.util.Set;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class RespawnProtectionModule extends AbstractModule {
 
-    private final Set<UUID> protectedPlayers = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Location> respawnPoints = new ConcurrentHashMap<>();
+    private final Map<UUID, BukkitTask> expiryTasks = new ConcurrentHashMap<>();
     private double radius;
-    private boolean useWorldSpawn;
-    private String spawnWorld;
-    private double spawnX;
-    private double spawnY;
-    private double spawnZ;
+    private long durationTicks;
 
     public RespawnProtectionModule(UcucraftUtils plugin) {
         super(plugin);
@@ -39,25 +37,16 @@ public final class RespawnProtectionModule extends AbstractModule {
     @Override
     public void onEnable() {
         radius = config().getDouble("radius", 16.0);
-        useWorldSpawn = config().getBoolean("spawn.use-world-spawn", true);
-        spawnWorld = config().getString("spawn.world", "world");
-        spawnX = config().getDouble("spawn.x", 0);
-        spawnY = config().getDouble("spawn.y", 64);
-        spawnZ = config().getDouble("spawn.z", 0);
+        durationTicks = Math.max(0, config().getLong("duration", 30)) * 20;
         registerListener();
     }
 
     @Override
     public void onDisable() {
         super.onDisable();
-        protectedPlayers.clear();
-    }
-
-    private Location spawnPoint(Player player) {
-        if (useWorldSpawn) return player.getWorld().getSpawnLocation();
-        World world = plugin.getServer().getWorld(spawnWorld);
-        if (world == null) world = player.getWorld();
-        return new Location(world, spawnX, spawnY, spawnZ);
+        expiryTasks.values().forEach(BukkitTask::cancel);
+        expiryTasks.clear();
+        respawnPoints.clear();
     }
 
     private boolean wearingArmor(Player player) {
@@ -68,7 +57,10 @@ public final class RespawnProtectionModule extends AbstractModule {
     }
 
     private void expire(Player player) {
-        if (protectedPlayers.remove(player.getUniqueId())) {
+        UUID id = player.getUniqueId();
+        if (respawnPoints.remove(id) != null) {
+            BukkitTask task = expiryTasks.remove(id);
+            if (task != null) task.cancel();
             player.sendMessage(plugin.lang().msg("respawn-protection.expired"));
         }
     }
@@ -76,21 +68,30 @@ public final class RespawnProtectionModule extends AbstractModule {
     @EventHandler
     public void onRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
-        protectedPlayers.add(player.getUniqueId());
-        player.sendMessage(plugin.lang().msg("respawn-protection.enabled"));
+        UUID id = player.getUniqueId();
+        respawnPoints.put(id, event.getRespawnLocation());
+        player.sendMessage(plugin.lang().msg("respawn-protection.enabled",
+                LangManager.ph("seconds", String.valueOf(durationTicks / 20))));
+        if (durationTicks > 0) {
+            BukkitTask old = expiryTasks.remove(id);
+            if (old != null) old.cancel();
+            expiryTasks.put(id, plugin.getServer().getScheduler()
+                    .runTaskLater(plugin, () -> expire(player), durationTicks));
+        }
     }
 
     @EventHandler
     public void onMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (!protectedPlayers.contains(player.getUniqueId())) return;
+        Location center = respawnPoints.get(player.getUniqueId());
+        if (center == null) return;
         if (wearingArmor(player)) {
             expire(player);
             return;
         }
-        Location spawn = spawnPoint(player);
-        if (!player.getWorld().equals(spawn.getWorld())
-                || player.getLocation().distanceSquared(spawn) > radius * radius) {
+        if (center.getWorld() == null
+                || !player.getWorld().equals(center.getWorld())
+                || player.getLocation().distanceSquared(center) > radius * radius) {
             expire(player);
         }
     }
@@ -100,8 +101,8 @@ public final class RespawnProtectionModule extends AbstractModule {
         if (!(event.getEntity() instanceof Player victim)) return;
         Player attacker = resolveAttacker(event);
         if (attacker == null) return;
-        if (protectedPlayers.contains(victim.getUniqueId())
-                || protectedPlayers.contains(attacker.getUniqueId())) {
+        if (respawnPoints.containsKey(victim.getUniqueId())
+                || respawnPoints.containsKey(attacker.getUniqueId())) {
             event.setCancelled(true);
         }
     }
@@ -117,6 +118,9 @@ public final class RespawnProtectionModule extends AbstractModule {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        protectedPlayers.remove(event.getPlayer().getUniqueId());
+        UUID id = event.getPlayer().getUniqueId();
+        respawnPoints.remove(id);
+        BukkitTask task = expiryTasks.remove(id);
+        if (task != null) task.cancel();
     }
 }

@@ -73,6 +73,7 @@ public final class CombatLogoutModule extends AbstractModule {
         Player player = event.getPlayer();
         if (!plugin.combatTags().isTagged(player.getUniqueId())) return;
         plugin.combatTags().clear(player.getUniqueId());
+        if (player.isDead() || player.getHealth() <= 0) return;
 
         Location location = player.getLocation();
         PlayerInventory inventory = player.getInventory();

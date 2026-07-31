@@ -1,7 +1,7 @@
 name: UcucraftUtils
 main: com.ucucraft.utils.UcucraftUtils
 version: '${version}'
-api-version: '1.21'
+api-version: '26.2'
 author: Ucucraft
 description: Modular server utilities bundle.
 

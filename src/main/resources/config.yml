@@ -46,16 +46,13 @@ totem-limit:
   enabled: true
   max: 1
 
-# 5. Disable PvP for freshly respawned players until they equip armor or leave the radius.
+# 5. Disable PvP for freshly respawned players. Protection ends when they equip armor,
+# move further than "radius" from their own respawn point, or after "duration" seconds.
 respawn-protection:
   enabled: true
   radius: 16.0
-  spawn:
-    use-world-spawn: true
-    world: world
-    x: 0
-    y: 64
-    z: 0
+  # Time limit in seconds (0 = no time limit).
+  duration: 30
 
 # 6. Only one mace may be crafted on the whole server; announces the crafter.
 mace-limit:

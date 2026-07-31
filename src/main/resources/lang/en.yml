@@ -10,7 +10,7 @@ totem-limit:
   limit-reached: "<red>You can only carry <yellow><max></yellow> totem(s). Extra totems were dropped."
 
 respawn-protection:
-  enabled: "<green>Respawn protection active. It ends when you equip armor or leave spawn."
+  enabled: "<green>Respawn protection active. It ends when you equip armor, move away from your respawn point, or after <yellow><seconds></yellow>s."
   expired: "<yellow>Respawn protection has ended. PvP is now enabled."
 
 mace-limit:
