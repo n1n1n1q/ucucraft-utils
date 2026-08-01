@@ -4,6 +4,7 @@ version: '${version}'
 api-version: '26.2'
 author: Ucucraft
 description: Modular server utilities bundle.
+softdepend: [voicechat]
 
 commands:
   uutils:

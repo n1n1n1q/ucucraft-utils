@@ -14,7 +14,9 @@ import com.ucucraft.utils.modules.MaceLimitModule;
 import com.ucucraft.utils.modules.PearlCooldownModule;
 import com.ucucraft.utils.modules.RespawnProtectionModule;
 import com.ucucraft.utils.modules.TotemLimitModule;
+import com.ucucraft.utils.modules.VoiceInvisModule;
 import com.ucucraft.utils.service.CombatTagService;
+import com.ucucraft.utils.service.VoiceService;
 import com.ucucraft.utils.service.WhitelistStore;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -25,6 +27,7 @@ public final class UcucraftUtils extends JavaPlugin {
     private ModuleManager moduleManager;
     private CombatTagService combatTagService;
     private WhitelistStore whitelistStore;
+    private VoiceService voiceService;
 
     @Override
     public void onEnable() {
@@ -37,6 +40,7 @@ public final class UcucraftUtils extends JavaPlugin {
         whitelistStore = new WhitelistStore(this);
         whitelistStore.load();
         combatTagService = new CombatTagService();
+        voiceService = new VoiceService();
 
         moduleManager = new ModuleManager(this);
         registerModules();
@@ -61,6 +65,7 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new PearlCooldownModule(this));
         moduleManager.register(() -> new CombatLogoutModule(this));
         moduleManager.register(() -> new InvisKillModule(this));
+        moduleManager.register(() -> new VoiceInvisModule(this));
     }
 
     public ConfigManager configs() {
@@ -81,5 +86,9 @@ public final class UcucraftUtils extends JavaPlugin {
 
     public WhitelistStore whitelist() {
         return whitelistStore;
+    }
+
+    public VoiceService voice() {
+        return voiceService;
     }
 }

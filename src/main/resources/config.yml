@@ -72,3 +72,16 @@ combat-logout:
 # 9. Hide the killer's name and weapon (obfuscated) when killing while invisible.
 invis-kill:
   enabled: true
+
+# 10. Distort a player's voice (Simple Voice Chat) while they are invisible.
+# Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
+voice-invis:
+  enabled: true
+  # Overdrive gain applied before hard-clipping (higher = grittier).
+  drive: 3.0
+  # Ring-modulation carrier frequency in Hz for an eerie, warbling tone (0 = off).
+  modulation-frequency: 40.0
+  # Bit-crush step for a lo-fi sound (0 or 1 = off; e.g. 512 for a heavy crush).
+  bit-crush: 0
+  # Verbose per-packet logging to the console for troubleshooting.
+  debug: false

@@ -9,10 +9,13 @@ version = "1.0.0"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://maven.maxhenkel.de/repository/public")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.2.build.87-stable")
+    // Optional soft dependency: only used if Simple Voice Chat is installed.
+    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.20")
 }
 
 java {

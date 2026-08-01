@@ -30,6 +30,9 @@ public final class ModuleManager {
                 } catch (Exception e) {
                     plugin.getLogger().severe("Failed to enable module '" + module.id() + "': " + e.getMessage());
                 }
+            } else {
+                plugin.getLogger().info("Module '" + module.id()
+                        + "' is disabled (missing or false '" + module.id() + ".enabled' in config.yml).");
             }
         }
         plugin.getLogger().info("Enabled " + active.size() + " module(s).");
