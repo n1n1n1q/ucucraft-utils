@@ -2,7 +2,6 @@ package com.ucucraft.utils.modules;
 
 import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.AbstractModule;
-import com.ucucraft.utils.core.LangManager;
 import org.bukkit.Material;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
@@ -38,11 +37,8 @@ public final class PearlCooldownModule extends AbstractModule {
         if (event.getHand() != EquipmentSlot.HAND && event.getHand() != EquipmentSlot.OFF_HAND) return;
 
         Player player = event.getPlayer();
-        int remaining = player.getCooldown(Material.ENDER_PEARL);
-        if (remaining > 0) {
+        if (player.getCooldown(Material.ENDER_PEARL) > 0) {
             event.setCancelled(true);
-            player.sendMessage(plugin.lang().msg("pearl-cooldown.wait",
-                    LangManager.ph("seconds", String.valueOf((remaining + 19) / 20))));
         }
     }
 
