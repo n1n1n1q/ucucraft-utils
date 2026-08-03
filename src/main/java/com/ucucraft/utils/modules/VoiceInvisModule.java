@@ -4,6 +4,8 @@ import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.AbstractModule;
 import com.ucucraft.utils.modules.voice.VoiceIntegration;
 import com.ucucraft.utils.service.VoiceService;
+import com.ucucraft.utils.service.voice.VoicePreset;
+import com.ucucraft.utils.service.voice.VoicePresetParams;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -26,11 +28,10 @@ public final class VoiceInvisModule extends AbstractModule {
     @Override
     public void onEnable() {
         VoiceService voice = plugin.voice();
-        double drive = clamp("drive", config().getDouble("drive", 3.0), 0.0, 25.0);
-        double modFrequency = clamp("modulation-frequency",
-                config().getDouble("modulation-frequency", 40.0), 0.0, 12000.0);
-        int bitCrush = (int) clamp("bit-crush", config().getInt("bit-crush", 0), 0, 8192);
-        voice.configure(drive, modFrequency, bitCrush);
+        VoicePreset preset = VoicePreset.parse(config().getString("preset", "custom"), VoicePreset.CUSTOM);
+        VoicePresetParams params = VoicePresetParams.fromConfig(config());
+        voice.configure(preset, params);
+        voice.resetStates();
         voice.setDebug(config().getBoolean("debug", false));
         plugin.getLogger().info("[voice-invis] Enabling. " + voice.describe()
                 + " debug=" + voice.isDebug());
@@ -57,16 +58,6 @@ public final class VoiceInvisModule extends AbstractModule {
         pollTask = plugin.getServer().getScheduler().runTaskTimer(plugin, this::syncInvisible, 0L, 10L);
         voice.setActive(true);
         plugin.getLogger().info("[voice-invis] ACTIVE. Invisible speakers will have distorted voices.");
-    }
-
-    private double clamp(String key, double value, double min, double max) {
-        double clamped = Math.max(min, Math.min(max, value));
-        if (clamped != value) {
-            plugin.getLogger().warning("[voice-invis] '" + key + "' = " + value
-                    + " is out of the usable range [" + min + ", " + max + "]; using " + clamped
-                    + ". Extreme values silence or break the audio.");
-        }
-        return clamped;
     }
 
     private String relatedPlugins() {

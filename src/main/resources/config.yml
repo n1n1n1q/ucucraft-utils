@@ -75,13 +75,59 @@ invis-kill:
 
 # 10. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
+# Only proximity-heard listeners get the distorted voice; players in the speaker's
+# voice-chat group always hear them clean, same as normal.
 voice-invis:
   enabled: true
-  # Overdrive gain applied before hard-clipping (higher = grittier).
-  drive: 3.0
-  # Ring-modulation carrier frequency in Hz for an eerie, warbling tone (0 = off).
-  modulation-frequency: 40.0
-  # Bit-crush step for a lo-fi sound (0 or 1 = off; e.g. 512 for a heavy crush).
-  bit-crush: 0
+  # Which effect chain to use: custom | robot | demon | chipmunk | ghost | radio | alien | insectoid
+  preset: custom
   # Verbose per-packet logging to the console for troubleshooting.
   debug: false
+
+  # preset: custom - the original simple drive/ring-mod/bit-crush chain.
+  custom:
+    # Overdrive gain applied before hard-clipping (higher = grittier).
+    drive: 3.0
+    # Ring-modulation carrier frequency in Hz for an eerie, warbling tone (0 = off).
+    modulation-frequency: 40.0
+    # Bit-crush step for a lo-fi sound (0 or 1 = off; e.g. 512 for a heavy crush).
+    bit-crush: 0
+
+  # preset: robot - ring-mod + bit-crush.
+  robot:
+    ring-frequency: 60.0
+    bit-crush: 256
+
+  # preset: demon - pitch down mixed with a sub-octave layer + growl clipping.
+  demon:
+    pitch-semitones: -7.0
+    sub-octave-semitones: -12.0
+    sub-octave-mix: 0.3
+    growl-drive: 3.0
+
+  # preset: chipmunk - pitch shifted up, no formant compensation.
+  chipmunk:
+    pitch-semitones: 10.0
+
+  # preset: ghost - slight pitch down + slow tremolo + echo tail.
+  ghost:
+    pitch-semitones: -2.0
+    tremolo-frequency: 5.0
+    tremolo-depth: 0.5
+    delay-ms: 200
+    delay-feedback: 0.3
+
+  # preset: radio - bandpass filter + light noise + bit-crush.
+  radio:
+    low-cut-hz: 300.0
+    high-cut-hz: 3000.0
+    noise-level: 0.01
+    bit-crush: 256
+
+  # preset: alien - ring-mod at a higher carrier frequency.
+  alien:
+    ring-frequency: 250.0
+
+  # preset: insectoid - detuned multi ring-mod (beating/buzzing).
+  insectoid:
+    ring-frequencies: [90.0, 93.0, 97.0]
