@@ -38,6 +38,13 @@ public final class ModuleManager {
         plugin.getLogger().info("Enabled " + active.size() + " module(s).");
     }
 
+    public <T extends Module> T module(Class<T> type) {
+        for (Module module : active) {
+            if (type.isInstance(module)) return type.cast(module);
+        }
+        return null;
+    }
+
     public void disableAll() {
         for (Module module : active) {
             try {

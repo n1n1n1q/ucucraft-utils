@@ -25,8 +25,8 @@ public final class CombatTagService {
     public long remainingSeconds(UUID player) {
         Long until = tags.get(player);
         if (until == null) return 0;
-        long remaining = (until - System.currentTimeMillis()) / 1000L;
-        return Math.max(0, remaining);
+        long remaining = until - System.currentTimeMillis();
+        return remaining <= 0 ? 0 : (remaining + 999) / 1000L;
     }
 
     public void clear(UUID player) {
