@@ -8,8 +8,8 @@ softdepend: [voicechat]
 
 commands:
   uutils:
-    description: Manage the plugin (reload).
-    usage: /uutils reload
+    description: Manage the plugin (reload, combat tag testing).
+    usage: /uutils <reload|combat <player> [seconds]>
     permission: ucucraftutils.admin
   pvpwl:
     description: Manage your PvP whitelist.
@@ -19,3 +19,6 @@ permissions:
   ucucraftutils.admin:
     description: Allows reloading UcucraftUtils.
     default: op
+  ucucraft.totem-limit.bypass:
+    description: Exempts a player from the totem limit. Not granted to operators by default.
+    default: false

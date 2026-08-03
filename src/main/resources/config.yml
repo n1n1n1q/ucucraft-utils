@@ -42,9 +42,19 @@ easy-gapples:
   ingots: 4
 
 # 4. Only allow a limited number of totems in a player's inventory.
+# Over-limit pickups and inventory moves are blocked outright, so nothing already
+# held is ever taken away. Totems that do not fit stay on the ground.
 totem-limit:
   enabled: true
+  # Totems a player may keep in their inventory, off hand included (0 = none at all).
   max: 1
+  # Seconds between "limit reached" messages so blocked pickups do not spam chat.
+  message-cooldown: 3
+  # Totems that got past the checks anyway (given by a command or another plugin):
+  # DROP the extras at the player's feet, DELETE them, or IGNORE them.
+  overflow: DROP
+  # Players with this permission are not limited. Empty string disables the bypass.
+  bypass-permission: "ucucraft.totem-limit.bypass"
 
 # 5. Disable PvP for freshly respawned players. Protection ends when they equip armor,
 # move further than "radius" from their own respawn point, or after "duration" seconds.
@@ -53,6 +63,10 @@ respawn-protection:
   radius: 16.0
   # Time limit in seconds (0 = no time limit).
   duration: 30
+  # How often (in ticks) the "active" action bar message is refreshed.
+  action-bar-refresh: 20
+  # How long (in seconds) the "inactive" action bar message stays up before clearing.
+  inactive-display-seconds: 5
 
 # 6. Only one mace may be crafted on the whole server; announces the crafter.
 mace-limit:
@@ -68,6 +82,8 @@ combat-logout:
   enabled: true
   combat-seconds: 15
   friendly-fire-mutual: true
+  action-bar-refresh: 10
+  expired-display-seconds: 3
 
 # 9. Hide the killer's name and weapon (obfuscated) when killing while invisible.
 invis-kill:
