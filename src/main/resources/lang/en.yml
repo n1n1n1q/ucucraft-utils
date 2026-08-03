@@ -3,25 +3,30 @@ prefix: "<gray>[<gold>Ucucraft</gold>]</gray> "
 common:
   no-permission: "<red>You don't have permission to do that."
   reloaded: "<green>Configuration and language files reloaded."
-  usage-reload: "<yellow>Usage: /uutils reload"
+  usage-uutils: "<yellow>Usage: /uutils <reload|combat>"
   players-only: "<red>Only players can use this command."
+  unknown-player: "<red>Player <yellow><player></yellow> is not online."
+  not-a-number: "<red><yellow><value></yellow> is not a number."
+  module-disabled: "<red>Module <yellow><module></yellow> is disabled."
 
 totem-limit:
-  limit-reached: "<red>You can only carry <yellow><max></yellow> totem(s). Extra totems were dropped."
+  limit-reached: "<red>You can only carry <yellow><max></yellow> totem(s)."
+  overflow-drop: "<red>You were over the <yellow><max></yellow> totem limit. The extras were dropped at your feet."
+  overflow-delete: "<red>You were over the <yellow><max></yellow> totem limit. The extras were removed."
 
 respawn-protection:
-  enabled: "<green>Respawn protection active. It ends when you equip armor, move away from your respawn point, or after <yellow><seconds></yellow>s."
-  expired: "<yellow>Respawn protection has ended. PvP is now enabled."
+  active: "<blue><b>Respawn protection active!</b>"
+  inactive: "<red><b>Respawn protection no longer active!</b>"
 
 mace-limit:
   crafted: "<gradient:#ff5555:#ffaa00><player> has forged the one and only Mace!</gradient>"
 
-pearl-cooldown:
-  wait: "<red>Ender pearl on cooldown for <yellow><seconds></yellow>s."
-
 combat-logout:
-  tagged: "<red>You are now in combat! Logging out for <yellow><seconds></yellow>s will kill you."
+  action-bar: "<red>Combat mode <yellow><seconds></yellow> seconds"
+  expired: "<green>Combat over"
   death: "<red><player> logged out during combat and died."
+  usage: "<yellow>Usage: /uutils combat <player> [seconds]"
+  tag-applied: "<green>Tagged <yellow><player></yellow> for <yellow><seconds></yellow>s of combat."
 
 invis-kill:
   death: "<gray><victim> was slain by <killer> using <weapon></gray>"
