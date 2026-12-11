@@ -1,9 +1,9 @@
 name: UcucraftUtils
 main: com.ucucraft.utils.UcucraftUtils
 version: '${version}'
-api-version: '26.2'
+api-version: '26.4'
 author: Ucucraft
-description: Modular server utilities bundle.
+description: Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration.
 softdepend: [voicechat]
 
 commands:
