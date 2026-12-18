@@ -23,6 +23,6 @@ Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`
 
 ## Messages
 
-Chat messages use the `[Server]` prefix in white (`[Сервер]` in Ukrainian). The combat tag countdown and respawn protection show in the action bar and mark it for the [Weather season line](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md#sharing-the-action-bar). Everything else follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md). `lang/en.yml` and `lang/uk.yml` hold the text; pick one with `language` in `config.yml`. New keys are added to an existing file on startup and edited values are kept.
+Chat messages use the `[Server]` prefix in white (`[Сервер]` in Ukrainian). The combat tag countdown and respawn protection show in the action bar and mark it for the [Weather season line](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md#sharing-the-action-bar). Everything else follows the [plugin conventions](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md). `lang/en.yml` and `lang/uk.yml` hold the text; pick one with `language` in `config.yml`. New keys are added to an existing file on startup and edited values are kept.
 
 [Server modules](src/main/java/com/ucucraft/utils/modules)
