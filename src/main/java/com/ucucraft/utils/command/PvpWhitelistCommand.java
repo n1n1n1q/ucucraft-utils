@@ -4,18 +4,15 @@ import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.LangManager;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public final class PvpWhitelistCommand implements CommandExecutor, TabCompleter {
+/** /utils pvp add|remove|list: the sender's own PvP whitelist. */
+final class PvpWhitelistCommand {
 
     private final UcucraftUtils plugin;
 
@@ -23,16 +20,14 @@ public final class PvpWhitelistCommand implements CommandExecutor, TabCompleter 
         this.plugin = plugin;
     }
 
-    @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
-                             @NotNull String label, @NotNull String[] args) {
+    void run(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(plugin.lang().msg("common.players-only"));
-            return true;
+            return;
         }
         if (args.length == 0) {
             sender.sendMessage(plugin.lang().msg("pvp-whitelist.usage"));
-            return true;
+            return;
         }
 
         switch (args[0].toLowerCase()) {
@@ -41,7 +36,6 @@ public final class PvpWhitelistCommand implements CommandExecutor, TabCompleter 
             case "list" -> list(player);
             default -> sender.sendMessage(plugin.lang().msg("pvp-whitelist.usage"));
         }
-        return true;
     }
 
     private void modify(Player player, String[] args, boolean add) {
@@ -74,9 +68,7 @@ public final class PvpWhitelistCommand implements CommandExecutor, TabCompleter 
                 LangManager.ph("players", names.isEmpty() ? "-" : String.join(", ", names))));
     }
 
-    @Override
-    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
-                                      @NotNull String label, @NotNull String[] args) {
+    List<String> complete(String[] args) {
         if (args.length == 1) return List.of("add", "remove", "list");
         if (args.length == 2 && !args[0].equalsIgnoreCase("list")) {
             return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();

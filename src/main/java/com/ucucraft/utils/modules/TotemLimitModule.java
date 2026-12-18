@@ -55,7 +55,7 @@ public final class TotemLimitModule extends AbstractModule {
         max = Math.max(0, config().getInt("max", 1));
         messageCooldownMs = Math.max(0, config().getLong("message-cooldown", 3)) * 1000L;
         overflow = overflow(config().getString("overflow", "DROP"));
-        bypassPermission = config().getString("bypass-permission", "ucucraft.totem-limit.bypass");
+        bypassPermission = config().getString("bypass-permission", "ucucraft.utils.totem-limit.bypass");
         registerListener();
     }
 

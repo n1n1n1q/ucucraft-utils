@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.ucucraft"
-version = "1.1.0"
+version = "0.9.0"
 
 repositories {
     mavenCentral()
@@ -16,6 +16,9 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
     // Optional soft dependency: only used if Simple Voice Chat is installed.
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
+    testImplementation("io.papermc.paper:paper-api:26.4.build.61-alpha")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 java {
@@ -33,6 +36,9 @@ tasks {
         filesMatching("plugin.yml") {
             expand(props)
         }
+    }
+    test {
+        useJUnitPlatform()
     }
     runServer {
         minecraftVersion("26.4")

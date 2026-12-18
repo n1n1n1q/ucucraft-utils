@@ -1,7 +1,6 @@
 package com.ucucraft.utils;
 
-import com.ucucraft.utils.command.PvpWhitelistCommand;
-import com.ucucraft.utils.command.UUtilsCommand;
+import com.ucucraft.utils.command.UtilsCommand;
 import com.ucucraft.utils.core.ConfigManager;
 import com.ucucraft.utils.core.LangManager;
 import com.ucucraft.utils.core.ModuleManager;
@@ -46,8 +45,7 @@ public final class UcucraftUtils extends JavaPlugin {
         registerModules();
         moduleManager.enableAll();
 
-        getCommand("uutils").setExecutor(new UUtilsCommand(this));
-        getCommand("pvpwl").setExecutor(new PvpWhitelistCommand(this));
+        getCommand("utils").setExecutor(new UtilsCommand(this));
     }
 
     @Override

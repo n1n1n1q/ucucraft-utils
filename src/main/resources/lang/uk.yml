@@ -1,0 +1,48 @@
+prefix: "<dark_gray>[</dark_gray><white>Сервер</white><dark_gray>]</dark_gray> "
+
+common:
+  no-permission: "<red>У вас немає прав на цю дію."
+  reloaded: "<green>Конфігурацію й мовні файли перезавантажено."
+  usage: "<yellow>Використання: <white>/utils <help|pvp|combat|reload></white>"
+  players-only: "<red>Цю команду можуть виконувати лише гравці."
+  unknown-player: "<red>Гравець <yellow><player></yellow> не в мережі."
+  not-a-number: "<red><yellow><value></yellow> — не число."
+  module-disabled: "<red>Модуль <yellow><module></yellow> вимкнено."
+
+help:
+  header: "<white>Команди сервера"
+  pvp: "<white>/utils pvp <add|remove|list> [гравець]</white> <gray>· друзі, чиї удари не вмикають бойовий режим, коли ви додали одне одного"
+  combat: "<white>/utils combat <гравець> [секунди]</white> <gray>· увімкнути гравцю бойовий режим для перевірки"
+  reload: "<white>/utils reload</white> <gray>· перезавантажити конфігурацію й мову"
+
+totem-limit:
+  limit-reached: "<red>Ви можете носити не більше <yellow><max></yellow> тотемів."
+  overflow-drop: "<red>Ви перевищили ліміт у <yellow><max></yellow> тотемів. Зайві випали вам під ноги."
+  overflow-delete: "<red>Ви перевищили ліміт у <yellow><max></yellow> тотемів. Зайві прибрано."
+
+respawn-protection:
+  active: "<blue><b>Захист після відродження активний!</b>"
+  inactive: "<red><b>Захист після відродження більше не діє!</b>"
+
+mace-limit:
+  crafted: "<gradient:#ff5555:#ffaa00><player> викував єдину на світі булаву!</gradient>"
+
+combat-logout:
+  action-bar: "<red>Бойовий режим: <yellow><seconds></yellow> с"
+  expired: "<green>Бій завершено"
+  death: "<red><player> вийшов під час бою й загинув."
+  usage: "<yellow>Використання: <white>/utils combat <гравець> [секунди]</white>"
+  tag-applied: "<green>Гравцю <yellow><player></yellow> увімкнено бойовий режим на <yellow><seconds></yellow> с."
+
+invis-kill:
+  death: "<gray><victim> загинув від руки <killer>, зброя: <weapon></gray>"
+  fists: "кулаки"
+
+pvp-whitelist:
+  usage: "<yellow>Використання: <white>/utils pvp <add|remove|list> [гравець]</white>"
+  added: "<green>Гравця <yellow><player></yellow> додано до вашого PvP-списку."
+  removed: "<green>Гравця <yellow><player></yellow> прибрано з вашого PvP-списку."
+  already-added: "<yellow><player> уже у вашому списку."
+  not-added: "<yellow><player> немає у вашому списку."
+  unknown-player: "<red>Невідомий гравець: <yellow><player></yellow>"
+  list: "<gray>PvP-список: <white><players></white>"
