@@ -7,18 +7,17 @@ description: Server rules for PvP, combat tagging, item limits, and optional Sim
 softdepend: [voicechat]
 
 commands:
-  uutils:
-    description: Manage the plugin (reload, combat tag testing).
-    usage: /uutils <reload|combat <player> [seconds]>
-    permission: ucucraftutils.admin
-  pvpwl:
-    description: Manage your PvP whitelist.
-    usage: /pvpwl <add|remove|list> [player]
+  utils:
+    description: Your PvP whitelist, and admin tools (combat tag testing, reload).
+    usage: /utils <help|pvp|combat|reload>
 
 permissions:
-  ucucraftutils.admin:
-    description: Allows reloading UcucraftUtils.
+  ucucraft.utils.use:
+    description: /utils help and /utils pvp, your own PvP whitelist.
+    default: true
+  ucucraft.utils.admin:
+    description: /utils combat and /utils reload.
     default: op
-  ucucraft.totem-limit.bypass:
+  ucucraft.utils.totem-limit.bypass:
     description: Exempts a player from the totem limit. Not granted to operators by default.
     default: false

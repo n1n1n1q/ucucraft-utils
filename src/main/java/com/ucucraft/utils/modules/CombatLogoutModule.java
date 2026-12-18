@@ -6,6 +6,7 @@ import com.ucucraft.utils.core.LangManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import com.ucucraft.utils.util.ActionBars;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
@@ -103,17 +104,17 @@ public final class CombatLogoutModule extends AbstractModule {
         UUID id = player.getUniqueId();
         long remaining = plugin.combatTags().remainingSeconds(id);
         if (remaining > 0) {
-            player.sendActionBar(plugin.lang().plain("combat-logout.action-bar",
+            ActionBars.send(plugin, player, plugin.lang().plain("combat-logout.action-bar",
                     LangManager.ph("seconds", String.valueOf(remaining))));
             return;
         }
         stopActionBar(id);
-        player.sendActionBar(plugin.lang().plain("combat-logout.expired"));
+        ActionBars.send(plugin, player, plugin.lang().plain("combat-logout.expired"));
         if (expiredDisplayTicks > 0) {
             actionBarTasks.put(id, plugin.getServer().getScheduler()
                     .runTaskLater(plugin, () -> {
                         actionBarTasks.remove(id);
-                        player.sendActionBar(Component.empty());
+                        ActionBars.clear(plugin, player);
                     }, expiredDisplayTicks));
         }
     }

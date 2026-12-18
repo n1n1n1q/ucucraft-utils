@@ -11,37 +11,56 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Arrays;
 import java.util.List;
 
-public final class UUtilsCommand implements CommandExecutor, TabCompleter {
+/** /utils help|pvp|combat|reload. pvp is for players; combat and reload are admin. */
+public final class UtilsCommand implements CommandExecutor, TabCompleter {
 
+    static final String USE = "ucucraft.utils.use";
+    static final String ADMIN = "ucucraft.utils.admin";
     private final UcucraftUtils plugin;
+    private final PvpWhitelistCommand pvp;
 
-    public UUtilsCommand(UcucraftUtils plugin) {
+    public UtilsCommand(UcucraftUtils plugin) {
         this.plugin = plugin;
+        this.pvp = new PvpWhitelistCommand(plugin);
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
                              @NotNull String label, @NotNull String[] args) {
-        if (!sender.hasPermission("ucucraftutils.admin")) {
+        String sub = args.length == 0 ? "help" : args[0].toLowerCase();
+        if (sub.equals("help")) {
+            help(sender);
+            return true;
+        }
+        if (sub.equals("pvp")) {
+            if (!sender.hasPermission(USE)) sender.sendMessage(plugin.lang().msg("common.no-permission"));
+            else pvp.run(sender, Arrays.copyOfRange(args, 1, args.length));
+            return true;
+        }
+        if (!sender.hasPermission(ADMIN)) {
             sender.sendMessage(plugin.lang().msg("common.no-permission"));
             return true;
         }
-        if (args.length == 0) {
-            sender.sendMessage(plugin.lang().msg("common.usage-uutils"));
-            return true;
-        }
-
-        switch (args[0].toLowerCase()) {
+        switch (sub) {
             case "reload" -> {
                 plugin.modules().reload();
                 sender.sendMessage(plugin.lang().msg("common.reloaded"));
             }
             case "combat" -> combat(sender, args);
-            default -> sender.sendMessage(plugin.lang().msg("common.usage-uutils"));
+            default -> sender.sendMessage(plugin.lang().msg("common.usage"));
         }
         return true;
+    }
+
+    private void help(CommandSender sender) {
+        sender.sendMessage(plugin.lang().msg("help.header"));
+        sender.sendMessage(plugin.lang().plain("help.pvp"));
+        if (!sender.hasPermission(ADMIN)) return;
+        sender.sendMessage(plugin.lang().plain("help.combat"));
+        sender.sendMessage(plugin.lang().plain("help.reload"));
     }
 
     private void combat(CommandSender sender, String[] args) {
@@ -82,8 +101,14 @@ public final class UUtilsCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                       @NotNull String label, @NotNull String[] args) {
-        if (!sender.hasPermission("ucucraftutils.admin")) return List.of();
-        if (args.length == 1) return List.of("reload", "combat");
+        if (args.length >= 1 && args[0].equalsIgnoreCase("pvp")) {
+            return sender.hasPermission(USE) ? pvp.complete(Arrays.copyOfRange(args, 1, args.length)) : List.of();
+        }
+        if (args.length == 1) {
+            List<String> subs = sender.hasPermission(ADMIN) ? List.of("help", "pvp", "combat", "reload") : List.of("help", "pvp");
+            return subs.stream().filter(s -> s.startsWith(args[0].toLowerCase())).toList();
+        }
+        if (!sender.hasPermission(ADMIN)) return List.of();
         if (args.length == 2 && args[0].equalsIgnoreCase("combat")) {
             return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
         }

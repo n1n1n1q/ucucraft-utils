@@ -1,13 +1,19 @@
-prefix: "<gray>[<gold>Ucucraft</gold>]</gray> "
+prefix: "<dark_gray>[</dark_gray><white>Server</white><dark_gray>]</dark_gray> "
 
 common:
   no-permission: "<red>You don't have permission to do that."
   reloaded: "<green>Configuration and language files reloaded."
-  usage-uutils: "<yellow>Usage: /uutils <reload|combat>"
+  usage: "<yellow>Usage: <white>/utils <help|pvp|combat|reload></white>"
   players-only: "<red>Only players can use this command."
   unknown-player: "<red>Player <yellow><player></yellow> is not online."
   not-a-number: "<red><yellow><value></yellow> is not a number."
   module-disabled: "<red>Module <yellow><module></yellow> is disabled."
+
+help:
+  header: "<white>Server commands"
+  pvp: "<white>/utils pvp <add|remove|list> [player]</white> <gray>· friends whose hits do not combat-tag you, once you add each other"
+  combat: "<white>/utils combat <player> [seconds]</white> <gray>· tag a player for combat, for testing"
+  reload: "<white>/utils reload</white> <gray>· reload the configuration and language"
 
 totem-limit:
   limit-reached: "<red>You can only carry <yellow><max></yellow> totem(s)."
@@ -25,7 +31,7 @@ combat-logout:
   action-bar: "<red>Combat mode <yellow><seconds></yellow> seconds"
   expired: "<green>Combat over"
   death: "<red><player> logged out during combat and died."
-  usage: "<yellow>Usage: /uutils combat <player> [seconds]"
+  usage: "<yellow>Usage: <white>/utils combat <player> [seconds]</white>"
   tag-applied: "<green>Tagged <yellow><player></yellow> for <yellow><seconds></yellow>s of combat."
 
 invis-kill:
@@ -33,7 +39,7 @@ invis-kill:
   fists: "Fists"
 
 pvp-whitelist:
-  usage: "<yellow>Usage: /pvpwl <add|remove|list> [player]"
+  usage: "<yellow>Usage: <white>/utils pvp <add|remove|list> [player]</white>"
   added: "<green>Added <yellow><player></yellow> to your PvP whitelist."
   removed: "<green>Removed <yellow><player></yellow> from your PvP whitelist."
   already-added: "<yellow><player> is already on your whitelist."

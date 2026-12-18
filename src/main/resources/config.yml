@@ -54,7 +54,7 @@ totem-limit:
   # DROP the extras at the player's feet, DELETE them, or IGNORE them.
   overflow: DROP
   # Players with this permission are not limited. Empty string disables the bypass.
-  bypass-permission: "ucucraft.totem-limit.bypass"
+  bypass-permission: "ucucraft.utils.totem-limit.bypass"
 
 # 5. Disable PvP for freshly respawned players. Protection ends when they equip armor,
 # move further than "radius" from their own respawn point, or after "duration" seconds.

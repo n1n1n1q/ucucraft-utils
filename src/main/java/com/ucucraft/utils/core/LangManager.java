@@ -27,16 +27,36 @@ public final class LangManager {
 
     public void load(String locale) {
         saveDefaultLocales();
-        this.fallback = loadFile("en");
+        this.fallback = bundled("en");
         FileConfiguration loaded = loadFile(locale);
         this.lang = loaded != null ? loaded : fallback;
+        updateFromBundled(locale);
         this.prefix = raw("prefix");
+    }
+
+    /** Adds keys missing from the server copy of a bundled language file; edited values are kept. */
+    private void updateFromBundled(String locale) {
+        File f = new File(plugin.getDataFolder(), "lang/" + locale + ".yml");
+        FileConfiguration bundled = bundled(locale);
+        if (!f.exists() || bundled == null || !(lang instanceof YamlConfiguration yaml)) return;
+        yaml.setDefaults(bundled);
+        yaml.options().copyDefaults(true);
+        try {
+            yaml.save(f);
+        } catch (java.io.IOException e) {
+            plugin.getLogger().warning("Could not update " + f + ": " + e.getMessage());
+        }
+    }
+
+    private FileConfiguration bundled(String locale) {
+        InputStream in = plugin.getResource("lang/" + locale + ".yml");
+        return in == null ? null : YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
     }
 
     private void saveDefaultLocales() {
         File dir = new File(plugin.getDataFolder(), "lang");
         if (!dir.exists()) dir.mkdirs();
-        for (String l : new String[]{"en"}) {
+        for (String l : new String[]{"en", "uk"}) {
             File f = new File(dir, l + ".yml");
             if (!f.exists()) plugin.saveResource("lang/" + l + ".yml", false);
         }

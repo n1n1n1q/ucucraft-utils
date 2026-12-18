@@ -4,6 +4,7 @@ import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.AbstractModule;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
+import com.ucucraft.utils.util.ActionBars;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -74,12 +75,12 @@ public final class RespawnProtectionModule extends AbstractModule {
             BukkitTask task = expiryTasks.remove(id);
             if (task != null) task.cancel();
             stopActionBar(id);
-            player.sendActionBar(plugin.lang().plain("respawn-protection.inactive"));
+            ActionBars.send(plugin, player, plugin.lang().plain("respawn-protection.inactive"));
             if (inactiveDisplayTicks > 0) {
                 actionBarTasks.put(id, plugin.getServer().getScheduler()
                         .runTaskLater(plugin, () -> {
                             actionBarTasks.remove(id);
-                            player.sendActionBar(Component.empty());
+                            ActionBars.clear(plugin, player);
                         }, inactiveDisplayTicks));
             }
         }
@@ -92,9 +93,9 @@ public final class RespawnProtectionModule extends AbstractModule {
         respawnPoints.put(id, event.getRespawnLocation());
         stopActionBar(id);
         Component active = plugin.lang().plain("respawn-protection.active");
-        player.sendActionBar(active);
+        ActionBars.send(plugin, player, active);
         actionBarTasks.put(id, plugin.getServer().getScheduler()
-                .runTaskTimer(plugin, () -> player.sendActionBar(active), actionBarRefreshTicks, actionBarRefreshTicks));
+                .runTaskTimer(plugin, () -> ActionBars.send(plugin, player, active), actionBarRefreshTicks, actionBarRefreshTicks));
         if (durationTicks > 0) {
             BukkitTask old = expiryTasks.remove(id);
             if (old != null) old.cancel();
