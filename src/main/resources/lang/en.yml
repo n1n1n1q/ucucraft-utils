@@ -46,3 +46,9 @@ pvp-whitelist:
   not-added: "<yellow><player> is not on your whitelist."
   unknown-player: "<red>Unknown player: <yellow><player></yellow>"
   list: "<gray>PvP whitelist: <white><players></white>"
+
+tab-list:
+  header: "<newline><white>UCUCraft</white><newline>"
+  footer: "<newline><gray>TPS</gray> <tps>   <gray>Ping</gray> <ping><newline>"
+  name: "<name> <ping>"
+  ms: "<ms> ms"

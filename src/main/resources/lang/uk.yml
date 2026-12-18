@@ -46,3 +46,9 @@ pvp-whitelist:
   not-added: "<yellow><player> немає у вашому списку."
   unknown-player: "<red>Невідомий гравець: <yellow><player></yellow>"
   list: "<gray>PvP-список: <white><players></white>"
+
+tab-list:
+  header: "<newline><white>UCUCraft</white><newline>"
+  footer: "<newline><gray>TPS</gray> <tps>   <gray>Пінг</gray> <ping><newline>"
+  name: "<name> <ping>"
+  ms: "<ms> мс"

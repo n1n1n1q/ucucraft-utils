@@ -13,6 +13,7 @@ import com.ucucraft.utils.modules.MaceLimitModule;
 import com.ucucraft.utils.modules.PearlCooldownModule;
 import com.ucucraft.utils.modules.RespawnProtectionModule;
 import com.ucucraft.utils.modules.TotemLimitModule;
+import com.ucucraft.utils.modules.TabListModule;
 import com.ucucraft.utils.modules.VoiceInvisModule;
 import com.ucucraft.utils.service.CombatTagService;
 import com.ucucraft.utils.service.VoiceService;
@@ -64,6 +65,7 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new CombatLogoutModule(this));
         moduleManager.register(() -> new InvisKillModule(this));
         moduleManager.register(() -> new VoiceInvisModule(this));
+        moduleManager.register(() -> new TabListModule(this));
     }
 
     public ConfigManager configs() {

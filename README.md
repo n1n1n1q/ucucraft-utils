@@ -1,6 +1,7 @@
 # UCUCraft Utils
 
-Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration.
+Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration, plus the
+tab list: TPS and your ping under it, and each player's ping beside their name (`tab-list` in `config.yml`).
 
 Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`.
 

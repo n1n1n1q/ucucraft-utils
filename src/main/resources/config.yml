@@ -89,7 +89,14 @@ combat-logout:
 invis-kill:
   enabled: true
 
-# 10. Distort a player's voice (Simple Voice Chat) while they are invisible.
+# 10. The tab list: the server's TPS and your own ping under the list, each player's ping
+# beside their name. Text and colours are in lang/<locale>.yml under tab-list.
+tab-list:
+  enabled: true
+  update-seconds: 2
+  ping-in-names: true
+
+# 11. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
 # Only proximity-heard listeners get the distorted voice; players in the speaker's
 # voice-chat group always hear them clean, same as normal.
