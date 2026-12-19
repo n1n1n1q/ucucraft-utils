@@ -30,7 +30,7 @@ No known bugs.
 
 - [ ] The voice features from `config.yml` work, and the plugin starts cleanly without Simple Voice Chat
 
-### Tab list with Countries on the live server
+### Tab list with Countries on the live server · #8
 
 **Kind:** Needs testing · **Environment:** live server with Countries, then a server without Countries
 
