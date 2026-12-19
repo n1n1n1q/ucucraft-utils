@@ -29,3 +29,14 @@ No known bugs.
 **Kind:** Needs testing · **Environment:** with Simple Voice Chat and two clients that have the mod
 
 - [ ] The voice features from `config.yml` work, and the plugin starts cleanly without Simple Voice Chat
+
+### Tab list with Countries on the live server
+
+**Kind:** Needs testing · **Environment:** live server with Countries, then a server without Countries
+
+Checked locally with two clients: country tag, Revered gold and Hostile dark red names, ☾ after a minute idle and gone after a chat line.
+
+- [ ] Names change colour when a rating crosses a tier, within a few seconds
+- [ ] Leaving or joining a country updates the tag
+- [ ] Without Countries the entries are plain names with ping, and nothing is logged
+- [ ] A tab-list plugin such as TAB, if one is ever installed, does not fight these names

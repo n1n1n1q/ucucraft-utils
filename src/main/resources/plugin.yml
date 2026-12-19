@@ -4,7 +4,7 @@ version: '${version}'
 api-version: '26.4'
 author: Ucucraft
 description: Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration.
-softdepend: [voicechat]
+softdepend: [voicechat, Countries]
 
 commands:
   utils:

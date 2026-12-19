@@ -12,11 +12,17 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.Locale;
 
-/** The tab list: the server's TPS and the viewer's ping below it, and each player's ping beside their name. */
+/**
+ * The tab list: the server's TPS and the viewer's ping below it. Each entry reads
+ * {@code [Country] Name ☾ 42 ms}: the country tag, the name in the colour of the player's social
+ * rating tier and the away mark come from Countries when it runs; the ping is optional.
+ */
 public final class TabListModule extends AbstractModule {
 
     private BukkitTask task;
     private boolean pingInNames;
+    private boolean countries;
+    private CountriesTab countriesTab;
 
     public TabListModule(UcucraftUtils plugin) {
         super(plugin);
@@ -30,6 +36,8 @@ public final class TabListModule extends AbstractModule {
     @Override
     public void onEnable() {
         pingInNames = config().getBoolean("ping-in-names", true);
+        countries = config().getBoolean("countries", true);
+        countriesTab = null;
         long period = Math.max(1, config().getInt("update-seconds", 2)) * 20L;
         registerListener();
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::updateAll, 20L, period);
@@ -63,10 +71,50 @@ public final class TabListModule extends AbstractModule {
         player.sendPlayerListHeaderAndFooter(
                 plugin.lang().plain("tab-list.header"),
                 plugin.lang().plain("tab-list.footer", Placeholder.component("tps", tps), Placeholder.component("ping", ping)));
-        if (pingInNames) {
-            player.playerListName(plugin.lang().plain("tab-list.name",
-                    Placeholder.component("name", player.name()), Placeholder.component("ping", ping)));
+        Component country = Component.empty();
+        Component afk = Component.empty();
+        Component name = Component.text(player.getName());
+        CountriesTab tab = countries();
+        if (tab != null) {
+            try {
+                String countryName = tab.country(player);
+                if (countryName != null) {
+                    country = plugin.lang().plain("tab-list.country", Placeholder.unparsed("country", countryName));
+                }
+                var colour = tab.ratingColour(player);
+                if (colour != null) name = name.color(colour);
+                if (tab.afk(player)) afk = plugin.lang().plain("tab-list.afk");
+            } catch (RuntimeException e) {
+                plugin.getLogger().warning("Countries lookup for the tab list failed: " + e);
+                countriesTab = null;
+            }
         }
+        if (tab == null && !pingInNames) {
+            player.playerListName(null);
+            return;
+        }
+        player.playerListName(plugin.lang().plain("tab-list.player",
+                Placeholder.component("country", country),
+                Placeholder.component("name", name),
+                Placeholder.component("afk", afk),
+                Placeholder.component("ping", pingInNames ? Component.space().append(ping) : Component.empty())));
+    }
+
+    /** The Countries lookups, found again after Countries reloads; null without Countries. */
+    private CountriesTab countries() {
+        if (!countries || !plugin.getServer().getPluginManager().isPluginEnabled("Countries")) {
+            countriesTab = null;
+            return null;
+        }
+        if (countriesTab == null) {
+            try {
+                countriesTab = CountriesTab.find();
+            } catch (LinkageError e) {
+                countries = false;
+                plugin.getLogger().warning("Countries API not usable for the tab list: " + e);
+            }
+        }
+        return countriesTab;
     }
 
     /** The one-minute average, green from 18, yellow from 15, red below. */

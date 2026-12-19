@@ -1,7 +1,11 @@
 # UCUCraft Utils
 
 Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration, plus the
-tab list: TPS and your ping under it, and each player's ping beside their name (`tab-list` in `config.yml`).
+tab list: TPS and your ping under it, and one entry per player (`tab-list` in `config.yml`).
+
+## Tab list
+
+Each entry reads `[Country] Name ☾ 42 ms`. With [Countries](https://github.com/ucucraft/ucucraft-countries) installed, the tag is the player's country, the name takes the colour of their social rating tier (dark red for Hostile up to gold for Revered, set by `rating.tiers` in the Countries config), and ☾ marks a player Countries counts as away (`raid.afk.minutes` there, 5 by default; turning the view, chatting, commands and building reset it). Without Countries the entry is the plain name and ping. `countries: false` drops the Countries parts and `ping-in-names: false` the ping. The text is under `tab-list` in `lang/<locale>.yml`; servers updated from an older build keep their language file, so the new `player`, `country` and `afk` keys are added and the old `name` key is no longer used.
 
 Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`.
 

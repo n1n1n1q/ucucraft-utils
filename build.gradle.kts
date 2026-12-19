@@ -16,6 +16,12 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
     // Optional soft dependency: only used if Simple Voice Chat is installed.
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
+    // Optional soft dependency: the tab list's country tag, rating colour and AFK mark.
+    if (file("../ucucraft-countries").isDirectory) {
+        compileOnly("com.ucucraft:ucucraft-countries:0.9.0")
+    } else {
+        compileOnly(files("libs/ucucraft-countries-0.9.0.jar"))
+    }
     testImplementation("io.papermc.paper:paper-api:26.4.build.61-alpha")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

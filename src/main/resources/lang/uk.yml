@@ -50,5 +50,9 @@ pvp-whitelist:
 tab-list:
   header: "<newline><white>UCUCraft</white><newline>"
   footer: "<newline><gray>TPS</gray> <tps>   <gray>Пінг</gray> <ping><newline>"
-  name: "<name> <ping>"
+  # One player's entry: [Country] Name ☾ 42 ms. <name> is coloured by the player's social rating
+  # tier; <country> and <afk> are empty without Countries, <ping> without ping-in-names.
+  player: "<country><name><afk><ping>"
+  country: "<dark_gray>[</dark_gray><gray><country></gray><dark_gray>]</dark_gray> "
+  afk: " <gray>☾</gray>"
   ms: "<ms> мс"

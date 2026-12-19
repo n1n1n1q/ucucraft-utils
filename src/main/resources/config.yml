@@ -89,12 +89,16 @@ combat-logout:
 invis-kill:
   enabled: true
 
-# 10. The tab list: the server's TPS and your own ping under the list, each player's ping
-# beside their name. Text and colours are in lang/<locale>.yml under tab-list.
+# 10. The tab list: the server's TPS and your own ping under the list. Each entry reads
+# [Country] Name ☾ 42 ms. With Countries installed the name takes the colour of the player's
+# social rating tier (rating.tiers in the Countries config) and ☾ marks players Countries
+# counts as AFK (raid.afk there). Text and colours are in lang/<locale>.yml under tab-list.
 tab-list:
   enabled: true
   update-seconds: 2
   ping-in-names: true
+  # The country tag, rating colour and AFK mark from Countries.
+  countries: true
 
 # 11. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
